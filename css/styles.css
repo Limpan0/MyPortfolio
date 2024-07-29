@@ -44,9 +44,10 @@ body {
     grid-template-rows: repeat(1fr);
     grid-template-areas:
 
-        "header main"
-        ". aside"
-        "footer footer"
+        "header     main"
+        "nav        aside"
+        "green-bar  green-bar"
+        "footer     footer"
     ;
     gap: 1em;
     width: 75%;
@@ -54,8 +55,26 @@ body {
     margin-top: 2em;
 }
 
+#green-bar {
+    grid-area: green-bar;
+    background-color: #88A480;
+    height: fit-content;
+}
+
 ul {
     list-style-type: none;
+}
+
+
+.socials img{
+    width: 50px;
+    height: 50px;
+}
+
+.socials ul {
+    padding: 0px;
+    margin: 0px;
+    justify-content: space-evenly;
 }
 
 a {
@@ -63,15 +82,26 @@ a {
     color: var(--text_url);
     text-transform: capitalize;
 }
+
+nav {
+    grid-area: nav;
+}
+
 nav ul {
     display: flex;
     flex-direction: column;
     justify-content: space-around;
+    gap: 1em;
     border-radius: 0.5em;
-    width: 150px;
+    width: 175px;
     letter-spacing: 0.1em;
 }
-nav ul li::after {
+
+nav ul li a{
+    font-size: larger;
+        
+}
+nav ul li a::after {
     content: "";
     display: block;
     position: relative;
@@ -87,14 +117,9 @@ nav ul li::after {
     z-index: -1;
 }
 
-nav ul li:hover::after {
+nav ul li a:hover::after {
     width: 100%;
     opacity: .5;
-}
-
-.fl-cntr {
-    display: flex;
-    align-items: center;
 }
 
 .fl-dir-col {
@@ -102,10 +127,27 @@ nav ul li:hover::after {
     flex-direction: column;
 }
 
+.fl-dir-row {
+    display: flex;
+    flex-direction: row;
+}
+
+.fl-align-center {
+    display: flex;
+    align-items: center;
+    
+}
+
+.fl-justify-center{
+    display: flex;
+    justify-content: center;
+}
+
 .fl-gap-1 {
     display: flex;
     gap: 1em;
 }
+
 
 .pad-1{
     padding: 1em;
@@ -119,6 +161,7 @@ nav ul li:hover::after {
 h1 {
     font-family: 'Cesare', sans-serif;
     font-size: 4em;
+    font-variant: small-caps;
     letter-spacing: .1em;
 }
 
@@ -130,6 +173,11 @@ h2 {
 
 .text-justify {
     text-align: justify;
+}
+
+.text-center{
+    display: flex;
+    justify-content: center;
 }
 
 header {
@@ -168,14 +216,6 @@ footer {
 
 ul {
     margin: 1em;
-}
-
-img {
-    align-self: center;
-    max-width: 90%;
-    height: auto;
-    margin: 2em;
-    border: var(--primary) 2px solid;
 }
 
 @keyframes fadeIn {
