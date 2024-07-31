@@ -6,34 +6,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/css/styles.css
     ">
-    <script type="text/javascript" src="test.js" ></script>
+    <script type="text/javascript" src="/scripts/projects.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
     <title>RWD1</title>
 </head>
 
 <body>
 
-    <header class="fl-align-center pad-1 rad-strd fl-dir-col">
-        <div class="fl-gap-1 fl-dir-col">
-            <h1>David Lindberg</h1>
+    <header class="fl-align-center div-hover pad-1 fl-gap-1 fl-dir-row rad-strd">
+        <div id="header-name" class="fl-gap-1 fl-dir-col">
+
+            <h1 class="">David <span class="">Lindberg</span></h1>
             <h2>University graduate </h2>
-            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Doloribus mollitia consequatur nisi est neque?
-                Aspernatur saepe fugit, quas at nihil, laudantium qui reprehenderit illo repellendus ducimus laborum
-                quae animi dolore.</p>
+            <div class="fl-gap-1 fl-dir-col ">
+                <p>If you found this website, you're probably looking for someone talented, creative, and a bit quirky
+                    (because let's be honest, finding this site was no accident). </p>
+                <p>Well, congratulations! You've just hit the
+                    jackpot. Whether you're searching for a digital wizard, a design maestro, or a problem-solving
+                    ninja,
+                    you've come to the right place. So, sit back, relax, and prepare to be wowed. Let's create something
+                    amazing together, and maybe even share a laugh or two along the way.</p>
+                <p><strong>Welcome to my portfolio — where your search ends and the <span
+                            class="word-highlight">fun</span> begins!</strong></p>
+
+            </div>
 
         </div>
-        
+        <div id="header-avatar" class="fl-align-center fl-justify-center backgroundblob">
+            <div class="fl-align-center fl-justify-center ">
+                <img src="/assets/img/David-Avatar.png" alt="David Lindberg" class="img-width-avatar">
+            </div>
+        </div>
     </header>
 
-    <nav >
-        <ul id="nav-list" class="">
-            <li >
-                <a href="#about" >
+    <nav class="pad-1 rad-strd">
+        <ul id="nav-list" class="fl-justify-center">
+            <li>
+                <a href="#projects">
+                    projects
+                </a>
+            </li>
+            <li>
+                <a href="#about">
                     about me
                 </a>
             </li>
             <li>
-                <a href="#projects">
-                    projects
+                <a href="#my-skills">
+                    skills
                 </a>
             </li>
             <li>
@@ -45,7 +66,7 @@
         </ul>
     </nav>
 
-    <div id="green-bar" class="pad-1">
+    <div id="my-skills" class="pad-1 rad-strd">
         <div class="pad-1 fl-justify-center">
             <h1 class="">Kompetenser</h1>
         </div>
@@ -67,21 +88,56 @@
         </div>
     </div>
 
+
     <main id="about" class="pad-1">
         <div>
             <h1>About Me</h1>
-            <p class="text-justify">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Fuga, laudantium tempora, repellat culpa atque
-                reprehenderit in perferendis tempore laboriosam sit nemo. Repellat laborum corporis perspiciatis ipsam
-                non numquam hic mollitia.</p>
+            <p class="">I.</p>
         </div>
     </main>
-    <aside>
-        <h1>Projects</h1>
-    </aside>
-    <footer>
+
+
+    <projects id="projects" class="pad2">
+
+        <h1 class="margin-bot1">Projects</h1>
+        <div id="project-list" class="fl-gap-2">
+            <!-- project items loads here -->
+        </div>
+    </projects>
+
+
+    <footer id="contact">
         <h1>Contact</h1>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione voluptatem est soluta similique libero totam ullam repellat commodi? Alias eligendi, repudiandae praesentium quia itaque perferendis provident error ullam autem vel!</p>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione voluptatem est soluta similique libero totam
+            ullam repellat commodi? Alias eligendi, repudiandae praesentium quia itaque perferendis provident error
+            ullam autem vel!</p>
     </footer>
 </body>
 
 </html>
+
+<!-- ORIGINAL PROJECT LAYOUT  
+    <div class="project-layout pad1">
+                <div class="fl-align-center fl-justify-start margin1 fl-gap-1 fl-dir-col vertical-align margin-top50">
+                    <h2>Konter Strajk</h2>
+
+                    <p class="text-center text-underline margin-bot1">
+                        <a href="#"><span class="word-highlight"> Click for more info</span></a>
+                    </p>
+                    <div class="skill-icons">
+                        <i class="fab fa-html5 size"></i>
+                        <i class="fab fa-css3-alt"></i>
+                        <i class="fab fa-js"></i>
+                        <i class="fab fa-node"></i>
+                        <i class="fab fa-node"></i>
+                    </div>
+                    <div class="">
+                        <p class="font-size12">HTML, CSS, JavaScript</p>
+                    </div>
+
+                </div>
+                <div class="fl-align-center fl-justify-center">
+                    <img src="/assets/img/konterstrajk.png">
+
+                </div>
+            </div> -->
