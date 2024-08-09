@@ -20,7 +20,13 @@
     --text: #eee9e4;
     --text_url: #ffffff;
     --nav_background: #4f5d7c;
+    --marquee-width: 100%;
+    --marquee-height: 20vh;
+    --marquee-elements-displayed: 4;
+    --marquee-element-width: calc(var(--marquee-width) / var(--marquee-elements-displayed));
+    --marquee-animation-duration: calc(var(--marquee-elements) * 3s);
 }
+
 
 
 /* General rules */
@@ -45,13 +51,13 @@ body {
     background-image: url("../assets/img/gradient-background.jpeg");
     background-size: cover;
     grid-template-columns: 300px auto;
-    grid-template-rows: 1fr min-content repeat(3, 1fr);
+    grid-template-rows: 1fr min-content repeat(1fr);
     grid-template-areas:
 
         "header     header"
         "nav        projects"
         ".          main"
-        ".          my-skills"
+        "my-skills  my-skills"
         "footer     footer"
     ;
     gap: 1em;
@@ -61,28 +67,11 @@ body {
 }
 
 
-
-#my-skills {
-    grid-area: my-skills;
-    background-color: #88A480;
-    height: fit-content;
-}
-
 ul {
     list-style-type: none;
 }
 
 
-.socials img {
-    width: 50px;
-    height: 50px;
-}
-
-.socials ul {
-    padding: 0px;
-    margin: 0px;
-    justify-content: space-evenly;
-}
 
 a {
     text-decoration: none;
@@ -94,7 +83,7 @@ nav {
     grid-area: nav;
     position: sticky;
     top: 10vh;
-    width: 70%;
+    width: 13em;
     height: min-content;
     background-color: rgba(var(--primary-rgb), 0.2);
     overflow: hidden;
@@ -138,9 +127,11 @@ nav ul li a:hover::after {
     width: 220px;
     opacity: .5;
 }
-.fl{
+
+.fl {
     display: flex;
 }
+
 .fl-dir-col {
     display: flex;
     flex-direction: column;
@@ -161,10 +152,12 @@ nav ul li a:hover::after {
     display: flex;
     justify-content: center;
 }
+
 .fl-justify-start {
     display: flex;
     justify-content: start;
 }
+
 .fl-justify-end {
     display: flex;
     justify-content: end;
@@ -215,12 +208,13 @@ h2 {
 .text-center {
     text-align: center;
 }
+
 .text-underline {
     text-decoration: underline;
 }
 
 
-.backgroundblob { 
+.backgroundblob {
     width: 100%;
     height: 100%;
     background-size: cover;
@@ -234,6 +228,7 @@ header {
     grid-area: header;
     background-color: var(--background-opacity);
     margin-bottom: 3em;
+    overflow: hidden;
 }
 
 #header-name {
@@ -244,23 +239,46 @@ header {
     width: 60%;
 }
 
+#header-avatar div {
+    position: relative;
+}
+
+#avatar {
+    transition: all 0.5s ease-out;
+    z-index: 2;
+    position: relative;
+}
+
+#avatar:hover {
+    scale: 1.2;
+}
 
 .img-width-avatar {
     position: relative;
     width: 400px;
 }
 
-  
-  
+#avatar-text {
+    position: absolute;
+    top: 0px;
+    left: 250px;
+    width: 75%;
+}
+
+/* HEADER SECTION END */
+
+
 /* MAIN SECTION */
 main {
-    background-color: var(--background);
+    background-color: var(--background-opacity);
     grid-area: main;
     display: flex;
     flex-direction: column;
     border-radius: 0.5em;
     align-items: left;
 }
+
+/* MAIN SECTION END */
 
 
 /* PROJECTS SECTION */
@@ -287,47 +305,141 @@ projects {
     position: relative;
     --background-image: url("/assets/img/greenblob1.png");
     overflow: hidden;
+    text-align: center;
 }
 
 .project-layout::before {
     content: ' ';
-  display: block;
-  position: absolute;
-  left: -25%;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.2;
-  background-image: var(--background-image);
-  background-repeat: no-repeat;
-  background-position: 50% 0;
-  background-size: cover;
-  z-index: -1;
+    display: block;
+    position: absolute;
+    left: -25%;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.2;
+    background-image: var(--background-image);
+    background-repeat: no-repeat;
+    background-position: 50% 0;
+    background-size: cover;
+    z-index: -1;
 }
 
 .project-layout img {
     max-width: 90%;
     height: 90%;
-    
+
     border-radius: 0.5em;
 }
 
-.skill-icons{
+.skill-icons {
     display: flex;
     justify-content: space-evenly;
     flex-wrap: wrap;
     gap: 0.3em;
     font-size: 1.8em;
-    
+
 }
+
+/* PROJECT SECTION END */
+
+/* MY SKILLS SECTION */
+
+#my-skills {
+    grid-area: my-skills;
+    background-color: var(--background-opacity);
+    height: fit-content;
+}
+/* MY SKILLS SECTION END */
+
+
+/* MARQUEE START */
+.marquee {
+    width: var(--marquee-width);
+    height: var(--marquee-height);
+    background-color: #111;
+    color: var(--primary);
+    overflow: hidden;
+    position: relative;
+    border-radius: .5em;
+}
+
+.marquee:before,
+.marquee:after {
+    position: absolute;
+    top: 0;
+    width: 10rem;
+    height: 100%;
+    content: "";
+    z-index: 1;
+}
+
+.marquee:before {
+    left: 0;
+    background: linear-gradient(to right, #111 0%, transparent 100%);
+}
+
+.marquee:after {
+    right: 0;
+    background: linear-gradient(to left, #111 0%, transparent 100%);
+}
+
+.marquee-content {
+    list-style: none;
+    height: 100%;
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+    animation: scrolling var(--marquee-animation-duration) linear infinite;
+}
+
+@keyframes scrolling {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-1 * var(--marquee-element-width) * var(--marquee-elements)));
+    }
+}
+
+.marquee-content li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* text-align: center; */
+    flex-shrink: 0;
+    width: var(--marquee-element-width);
+    max-height: 100%;
+    font-size: calc(var(--marquee-height)*3/4);
+    /* 5rem; */
+    white-space: nowrap;
+}
+
+.marquee-content p {
+    font-size: large;
+}
+
+@media (max-width: 600px) {
+    html {
+        font-size: 12px;
+    }
+
+    :root {
+        --marquee-width: 100vw;
+        --marquee-height: 16vh;
+        --marquee-elements-displayed: 3;
+    }
+}
+
+/* MARQUEE END */
 
 /* FOOTER SECTION */
 footer {
     background-color: var(--background);
     grid-area: footer;
     margin-bottom: 1em;
-    margin-top: auto;
-    bottom: 0;
     height: fit-content;
     padding: 1em;
     border-radius: 0.5em;
@@ -339,66 +451,94 @@ ul {
 }
 
 /* UNIVERSAL CLASSES */
-.gap1{
+.gap1 {
     gap: 1em;
 }
-.gap2{
+
+.gap2 {
     gap: 2em;
 }
-.gap3{
+
+.gap3 {
     gap: 3em;
 }
-.pad1{
+
+.pad1 {
     padding: 1em;
 }
-.pad2{
+
+.pad2 {
     padding: 2em;
 }
-.pad3{
+
+.pad3 {
     padding: 3em;
 }
-.margin1{
+
+.pad-bot0 {
+    padding-bottom: 0;
+}
+
+.pad-bot1 {
+    padding-bottom: 1em;
+}
+
+.margin1 {
     margin: 1em;
 }
-.margin2{
+
+.margin2 {
     margin: 2em;
 }
-.margin3{
+
+.margin3 {
     margin: 3em;
 }
+
 .margin-bot1 {
     margin-bottom: 1em;
 }
+
 .margin-bot2 {
     margin-bottom: 2em;
 }
+
 .margin-bot3 {
     margin-bottom: 3em;
 }
+
 .margin-top1 {
     margin-top: 1em;
 }
+
 .margin-top2 {
     margin-top: 2em;
 }
+
 .margin-top3 {
     margin-top: 3em;
 }
+
 .margin-top10 {
     margin-top: 10em;
 }
+
 .font-weight-100 {
     font-weight: 100;
 }
+
 .font-size15 {
     font-size: 15px;
 }
+
 .font-size12 {
     font-size: 12px;
 }
-.font-size10  {
+
+.font-size10 {
     font-size: 10px;
 }
+
 .width-100 {
     width: 100%;
 }
@@ -454,7 +594,18 @@ ul {
         width: 0%;
     }
 }
+/*
+MARQUEE EFFECT COPYRIGHT (SCROLLING EFFECT)
+Copyright (c) 2024 by Smashing Magazine (https://codepen.io/smashingmag/pen/yLrXrVY)
+Fork of an original work Marquee-like Content Scrolling (https://codepen.io/Coding_Journey/pen/yWjWKd
 
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+*/
 /* TEST CLASSES */
 .see-background {
     background-color: red;
