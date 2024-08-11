@@ -1,10 +1,18 @@
 @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap");
 @import url('https://fonts.googleapis.com/css2?family=Righteous&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fjalla+One&family=Righteous&display=swap');
+
 
 @font-face {
     font-family: 'Cesare';
     src: url('../fonts/Cesare-Regular.woff2') format('woff2');
     font-weight: normal;
+    font-style: normal;
+}
+
+.fjalla-one-regular {
+    font-family: "Fjalla One", sans-serif;
+    font-weight: 400;
     font-style: normal;
 }
 
@@ -14,6 +22,7 @@
     --background-opacity: #161f315d;
     --background1: linear-gradient(45deg, #161f31, #273552);
     --primary: #88A480;
+    --primary-dark: #6d8666;
     --primary-rgb: 136, 164, 128;
     --secondary: #B0C0C0;
     --accent: #8F9CA6;
@@ -26,7 +35,6 @@
     --marquee-element-width: calc(var(--marquee-width) / var(--marquee-elements-displayed));
     --marquee-animation-duration: calc(var(--marquee-elements) * 3s);
 }
-
 
 
 /* General rules */
@@ -77,6 +85,11 @@ a {
     text-decoration: none;
     color: var(--text_url);
     text-transform: capitalize;
+}
+
+p {
+    font-size: 16px;
+    line-height: 24px;
 }
 
 nav {
@@ -147,7 +160,10 @@ nav ul li a:hover::after {
     align-items: center;
 
 }
-
+.fl-align-base {
+    display: flex;
+    align-items: baseline;
+}
 .fl-justify-center {
     display: flex;
     justify-content: center;
@@ -173,6 +189,27 @@ nav ul li a:hover::after {
     gap: 2em;
 }
 
+.fl-gap-3 {
+    display: flex;
+    gap: 3em;
+}
+
+.fl-gap-4 {
+    display: flex;
+    gap: 4em;
+}
+
+.fl-gap-5 {
+    display: flex;
+    gap: 5em;
+}
+
+.fl-sticky {
+    display: flex;
+    position: sticky;
+    top: 0;
+}
+
 .fit-content {
     width: fit-content;
 }
@@ -187,19 +224,26 @@ nav ul li a:hover::after {
 
 /* typography */
 h1 {
-    font-family: 'Righteous', sans-serif;
-    font-size: 4em;
+    font-family: "Fjalla One", sans-serif;
+    font-weight: 400;
+    font-size: 70px;
+    line-height: 84px;
     font-variant: small-caps;
-    letter-spacing: .07em;
+    letter-spacing: -1px;
+
 }
 
 h2 {
-    font-family: 'Righteous', sans-serif;
-    font-weight: 100;
-    font-size: 2em;
-    letter-spacing: 0.03em;
+    font-family: "roboto", sans-serif;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 46px;
+    letter-spacing: -1px;
 }
 
+.subtext {
+    color: var(--accent);
+}
 
 .text-justify {
     text-align: justify;
@@ -213,6 +257,29 @@ h2 {
     text-decoration: underline;
 }
 
+.text-color-primary {
+    color: var(--primary);
+}
+
+.font-weight-100 {
+    font-weight: 100;
+}
+
+.font-weight-200 {
+    font-weight: 200;
+}
+
+.font-weight-300 {
+    font-weight: 300;
+}
+
+.font-weight-400 {
+    font-weight: 400;
+}
+
+.font-weight-500 {
+    font-weight: 500;
+}
 
 .backgroundblob {
     width: 100%;
@@ -233,6 +300,10 @@ header {
 
 #header-name {
     width: 50%;
+}
+
+#header-name h1 {
+    font-size: 90px;
 }
 
 #header-avatar {
@@ -285,11 +356,42 @@ main {
 projects {
     background-color: var(--background-opacity);
     grid-area: projects;
-    padding: 1em;
     border-radius: 0.5em;
     min-width: 800px;
-
+    height: 1000px;
+    overflow: auto;
 }
+
+projects h1 {
+    padding: 30px;
+    padding-bottom: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 110;
+    background-image: linear-gradient(180deg, #1a2354fa 0%, #1a2354c9 50%, #1a2354b4 70%, #19204b00 90%);
+}
+
+/* Custom Scrollbar Styles */
+projects::-webkit-scrollbar {
+    width: 12px;
+    border-radius: 0.5em;
+}
+
+projects::-webkit-scrollbar-track {
+    background: var(--background-opacity);
+    border-radius: 0.5em;
+}
+
+projects::-webkit-scrollbar-thumb {
+    background-color: var(--primary);
+    border-radius: 0.5em;
+    border: 2px solid var(--background-opacity);
+}
+
+projects::-webkit-scrollbar-thumb:hover {
+    background-color: var(--primary-dark);
+}
+
 
 #project-list {
     display: flex;
@@ -301,11 +403,12 @@ projects {
     grid-template-columns: 40% auto;
     border: var(--primary) 2px solid;
     border-radius: 0.5em;
-    height: 400px;
+    height: fit-content;
     position: relative;
     --background-image: url("/assets/img/greenblob1.png");
     overflow: hidden;
     text-align: center;
+
 }
 
 .project-layout::before {
@@ -326,8 +429,8 @@ projects {
 
 .project-layout img {
     max-width: 90%;
-    height: 90%;
-
+    height: 80%;
+    max-height: 350px;
     border-radius: 0.5em;
 }
 
@@ -340,7 +443,23 @@ projects {
 
 }
 
+.dynamic-moreInfoDiv {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    grid-column: span 2;
+    text-align: center;
+}
+
+.dynamic-moreInfoDiv p {
+    background-color: var(--background-opacity);
+    padding: 1em;
+    border-radius: 0.5em;
+    width: 75%;
+}
+
 /* PROJECT SECTION END */
+
 
 /* MY SKILLS SECTION */
 
@@ -349,6 +468,7 @@ projects {
     background-color: var(--background-opacity);
     height: fit-content;
 }
+
 /* MY SKILLS SECTION END */
 
 
@@ -435,20 +555,142 @@ projects {
 
 /* MARQUEE END */
 
-/* FOOTER SECTION */
-footer {
-    background-color: var(--background);
-    grid-area: footer;
-    margin-bottom: 1em;
-    height: fit-content;
-    padding: 1em;
-    border-radius: 0.5em;
-
+/* CUSTOM TOGGLE BUTTON START */
+/* From Uiverse.io by WhiteNervosa */
+.customCheckBoxHolder {
+    margin: 5px;
+    display: flex;
+    z-index: 100;
 }
 
+.customCheckBox {
+    width: fit-content;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    padding: 2px 8px;
+    background-color: rgba(0, 0, 0, 0.16);
+    border-radius: 0px;
+    color: var(--text);
+    transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition-duration: 300ms;
+    transition-property: color, background-color, box-shadow;
+    display: flex;
+    height: 32px;
+    align-items: center;
+    box-shadow: rgba(0, 0, 0, 0.15) 0px 2px 1px 0px inset, rgba(255, 255, 255, 0.17) 0px 1px 1px 0px;
+    outline: none;
+    justify-content: center;
+    min-width: 55px;
+}
+
+.customCheckBox:hover {
+    background-color: #2c2c2c;
+    color: white;
+    box-shadow: rgba(0, 0, 0, 0.23) 0px -4px 1px 0px inset, rgba(255, 255, 255, 0.17) 0px -1px 1px 0px, rgba(0, 0, 0, 0.17) 0px 2px 4px 1px;
+}
+
+.customCheckBox .inner {
+    font-size: 18px;
+    font-weight: 900;
+    pointer-events: none;
+    transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition-duration: 300ms;
+    transition-property: transform;
+    transform: translateY(0px);
+}
+
+.customCheckBox:hover .inner {
+    transform: translateY(-2px);
+}
+
+/* Multiple Checkboxes can be chained together for a radio input */
+.customCheckBoxWrapper:first-of-type .customCheckBox {
+    border-bottom-left-radius: 5px;
+    border-top-left-radius: 5px;
+    border-right: 0px;
+}
+
+.customCheckBoxWrapper:last-of-type .customCheckBox {
+    border-bottom-right-radius: 5px;
+    border-top-right-radius: 5px;
+    border-left: 0px;
+}
+
+.customCheckBoxInput {
+    display: none;
+}
+
+.customCheckBoxInput:checked+.customCheckBoxWrapper .customCheckBox {
+    background-color: var(--primary);
+    color: white;
+    box-shadow: rgba(0, 0, 0, 0.23) 0px -4px 1px 0px inset, rgba(255, 255, 255, 0.17) 0px -1px 1px 0px, rgba(0, 0, 0, 0.17) 0px 2px 4px 1px;
+}
+
+.customCheckBoxInput:checked+.customCheckBoxWrapper .customCheckBox .inner {
+    transform: translateY(-2px);
+}
+
+.customCheckBoxInput:checked+.customCheckBoxWrapper .customCheckBox:hover {
+    background-color: var(--primary-dark);
+    box-shadow: rgba(0, 0, 0, 0.26) 0px -4px 1px 0px inset, rgba(255, 255, 255, 0.17) 0px -1px 1px 0px, rgba(0, 0, 0, 0.15) 0px 3px 6px 2px;
+}
+
+.customCheckBoxWrapper .customCheckBox:hover .inner {
+    transform: translateY(-2px);
+}
+
+/* CUSTOM TOGGLE BUTTON END */
+
+/* FOOTER SECTION */
+footer {
+    background-color: var(--background-opacity);
+    grid-area: footer;
+    height: fit-content;
+    border-radius: 0.5em;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+footer p {
+    width: 600px;
+}
+
+footer img{
+    width: 500px;
+}
 ul {
     margin: 1em;
 }
+
+/* SOCIAL MEDIA START */
+.social-media {
+    margin-top: 2em;
+}
+
+.social-media a {
+    margin-right: 15px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.social-media a:last-child {
+    margin-right: 0;
+}
+
+.social-media a svg {
+    color: var(--primary);
+    width: 40px;
+    fill: currentColor;
+    transition: all 0.3s ease-in-out;
+}
+
+.social-media a svg:hover {
+    color: var(--primary-dark);
+    scale: 1.2;
+}
+/* SOCIAL MEDIA END */
 
 /* UNIVERSAL CLASSES */
 .gap1 {
@@ -483,6 +725,10 @@ ul {
     padding-bottom: 1em;
 }
 
+.margin05 {
+    margin: 0.5em;
+}
+
 .margin1 {
     margin: 1em;
 }
@@ -493,6 +739,10 @@ ul {
 
 .margin3 {
     margin: 3em;
+}
+
+.margin-bot05 {
+    margin-bottom: 0.5em;
 }
 
 .margin-bot1 {
@@ -507,6 +757,10 @@ ul {
     margin-bottom: 3em;
 }
 
+.margin-bot-15px {
+    margin-bottom: -15px;
+}
+
 .margin-top1 {
     margin-top: 1em;
 }
@@ -519,12 +773,24 @@ ul {
     margin-top: 3em;
 }
 
+.margin-top4 {
+    margin-top: 4em;
+}
+
+.margin-top5 {
+    margin-top: 5em;
+}
+
 .margin-top10 {
     margin-top: 10em;
 }
 
 .font-weight-100 {
     font-weight: 100;
+}
+
+.font-size20 {
+    font-size: 20px;
 }
 
 .font-size15 {
@@ -594,6 +860,7 @@ ul {
         width: 0%;
     }
 }
+
 /*
 MARQUEE EFFECT COPYRIGHT (SCROLLING EFFECT)
 Copyright (c) 2024 by Smashing Magazine (https://codepen.io/smashingmag/pen/yLrXrVY)

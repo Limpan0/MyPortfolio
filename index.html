@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+<!-- This website was created by David Lindberg from scratch, no external website builders were used, only source code written by the author -->
+<!-- Disclaimer - Some components were coded by fellow webdesigners -->
 <html lang="en">
 
 <head>
@@ -8,8 +10,8 @@
     ">
     <script type="text/javascript" src="/scripts/projects.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
-    <title>RWD1</title>
+    <link rel="icon" href="/assets/img/DL1.png" type="image/x-icon">
+    <title>David Lindberg</title>
 </head>
 
 <body>
@@ -18,14 +20,13 @@
         <div id="header-name" class="fl-gap-1 fl-dir-col">
 
             <h1 class="">David <span class="">Lindberg</span></h1>
-            <h2>University graduate </h2>
+            <h2 class="subtext">Future Web Developer </h2>
             <div class="fl-gap-1 fl-dir-col ">
-                <p>If you found this website, you're probably looking for someone talented, creative, and a bit quirky
-                    (because let's be honest, finding this site was no accident). </p>
+                <p>If you found this website, you're probably looking for someone talented, creative and knows alot about building websites.</p>
                 <p>Well, congratulations! You've just hit the
                     jackpot. Whether you're searching for a digital wizard, a design maestro, or a problem-solving
                     ninja,
-                    you've come to the right place. So, sit back, relax, and prepare to be wowed. Let's create something
+                    you've found the right guy. So, sit back, relax, and prepare to be wowed. Let's create something
                     amazing together, and maybe even share a laugh or two along the way.</p>
                 <p><strong>Welcome to my portfolio — where your search ends and the <span
                             class="word-highlight">fun</span> begins!</strong></p>
@@ -44,13 +45,13 @@
     <nav class="pad-1 rad-strd">
         <ul id="nav-list" class="fl-justify-center">
             <li>
-                <a href="#projects">
-                    projects
+                <a href="#header-name">
+                    about me
                 </a>
             </li>
             <li>
-                <a href="#about">
-                    about me
+                <a href="#projects">
+                    projects
                 </a>
             </li>
             <li>
@@ -66,18 +67,18 @@
             </li>
         </ul>
     </nav>
+    
+    <projects id="projects" class="pad-bot1">
 
-    <projects id="projects" class="pad2">
-
-        <h1 class="margin-bot1">Projects</h1>
-        <div id="project-list" class="fl-gap-2">
+        <h1 class=" ">Projects</h1>
+        <div id="project-list" class="pad2 fl-gap-5">
             <!-- project items loads here -->
         </div>
     </projects>
 
-    <div id="my-skills" class="pad-1 rad-strd ">
-        <div class="pad-1 fl-justify-center">
-            <h1 class="">Kompetenser</h1>
+    <div id="my-skills" class="pad2 margin-top3 rad-strd ">
+        <div class="pad-bot1 ">
+            <h1 class="">Skills</h1>
         </div>
         <div class="marquee pad-bot1">
             <ul class=" marquee-content">
@@ -103,48 +104,31 @@
                 </li>
                 <li>
                     <p>PHP</p>
-                    <i class="fa-brands fa-php"  title="php"></i>
+                    <i class="fa-brands fa-php" title="php"></i>
                 </li>
             </ul>
         </div>
     </div>
 
-<!-- 
-    <main id="about" class="pad-1">
-        <div>
-            <h1>About Me</h1>
-            <p class="">I.</p>
+
+    <footer id="contact" class=" margin-bot2 margin-top3">
+        <div class="pad2">
+            <h1 class="">Contact</h1>
+
+            <p>I'd <span class="text-color-primary font-weight-500">LOVE</span> to connect with you! Whether you're exploring job opportunities or just want to have a chat, feel free to reach out. You can add me on LinkedIn or drop me an email. Looking forward to hearing from you!  </p>
+            <div class="social-media">
+                <a href="https://www.linkedin.com/in/david-lindberg-02a886263/" target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>
+                </a>
+                <a href="mailto:davidlindberg_97@hotmail.com" target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+                </a>
+            </div>
         </div>
-    </main> -->
+        <div class="fl-justify-center fl-align-end">
+            <img src="/assets/img/david-send-message.png" alt="David Lindberg" class="">
+        </div>
 
-
-
-    <footer id="contact">
-        <h1>Contact</h1>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione voluptatem est soluta similique libero totam
-            ullam repellat commodi? Alias eligendi, repudiandae praesentium quia itaque perferendis provident error
-            ullam autem vel!</p>
-        <h1>Contact</h1>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione voluptatem est soluta similique libero totam
-            ullam repellat commodi? Alias eligendi, repudiandae praesentium quia itaque perferendis provident error
-            ullam autem vel!</p>
-        <h1>Contact</h1>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione voluptatem est soluta similique libero totam
-            ullam repellat commodi? Alias eligendi, repudiandae praesentium quia itaque perferendis provident error
-            ullam autem vel!</p>
-        <h1>Contact</h1>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione voluptatem est soluta similique libero totam
-            ullam repellat commodi? Alias eligendi, repudiandae praesentium quia itaque perferendis provident error
-            ullam autem vel!</p>
-        <h1>Contact</h1>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione voluptatem est soluta similique libero totam
-            ullam repellat commodi? Alias eligendi, repudiandae praesentium quia itaque perferendis provident error
-            ullam autem vel!</p>
-        <h1>Contact</h1>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione voluptatem est soluta similique libero totam
-            ullam repellat commodi? Alias eligendi, repudiandae praesentium quia itaque perferendis provident error
-            ullam autem vel!</p>
-        
     </footer>
 </body>
 
