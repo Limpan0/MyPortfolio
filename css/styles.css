@@ -317,7 +317,7 @@ header {
 #avatar {
     transition: all 0.5s ease-out;
     z-index: 2;
-    position: relative;
+    position: relative;height: auto;
 }
 
 #avatar:hover {
