@@ -2,6 +2,15 @@ function init() {
     loadProjects();
     stickyNav();
     marquee();
+    // Add event listener on my call to action image to my linked in page
+    linkedInCallToAction();
+}
+
+function linkedInCallToAction() {
+    const linkedInCallToAction = document.getElementById('linkedInCallToAction');
+    linkedInCallToAction.addEventListener('click', () => {
+        window.open('HTTPS://www.linkedin.com/in/davidlindbergdev/', '_blank');
+    });
 }
 
 function stickyNav() {

@@ -317,7 +317,8 @@ header {
 #avatar {
     transition: all 0.5s ease-out;
     z-index: 2;
-    position: relative;height: auto;
+    position: relative;
+    height: auto;
 }
 
 #avatar:hover {
@@ -326,12 +327,14 @@ header {
 
 .img-width-avatar {
     position: relative;
-    width: 400px;
+    width: 430px;
+    transform: translateX(-20px);
 }
 
 #avatar-text {
     position: absolute;
     top: 0px;
+    transform: translateX(10px);
     left: 250px;
     width: 75%;
 }
@@ -662,6 +665,15 @@ footer img{
 }
 ul {
     margin: 1em;
+}
+
+#linkedInCallToAction{
+    transition: all 0.3s ease-in-out;
+}
+
+#linkedInCallToAction:hover {
+    scale: 1.2;
+    cursor: pointer;
 }
 
 /* SOCIAL MEDIA START */
