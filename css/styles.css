@@ -374,6 +374,19 @@ projects h1 {
     background-image: linear-gradient(180deg, #1a2354fa 0%, #1a2354c9 50%, #1a2354b4 70%, #19204b00 90%);
 }
 
+projects img:hover {
+    scale: 1.1;
+    cursor: pointer;
+}
+
+projects img {
+    transition: all 0.3s ease-out;
+}
+
+.project-layout div h2 {
+    color: var(--primary);
+}
+
 /* Custom Scrollbar Styles */
 projects::-webkit-scrollbar {
     width: 12px;

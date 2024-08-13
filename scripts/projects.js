@@ -114,7 +114,12 @@ function loadProjects() {
         projectCard.style.setProperty('--background-image', `url('/assets/img/${project.backgroundImg}')`);
 
         projectList.appendChild(projectCard);
-
+        
+        // add event listener to project image to open project link
+        const projectImage = projectCard.querySelector('img');
+        projectImage.addEventListener('click', () => {
+            window.open(project.link, '_blank');
+        });
 
         // Add event listener to checkbox for more info section
         const customCheckBoxInput = projectCard.querySelector('.customCheckBoxInput');
