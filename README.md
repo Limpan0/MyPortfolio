@@ -1,3 +1,5 @@
+## NOTE: This is an old portfolio and does not contain all of my projects
+
 # My Portfolio – David Lindberg
 
 My personal portfolio website, built from scratch with HTML, CSS and JavaScript.
